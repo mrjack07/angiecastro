@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T01:37:16.770Z",
+        "reason": "Claude measured in the rendered page: each #servicios .rows li has 16px padding-bottom (17px from text to its divider) and 16px above the next name; #destinos is a full-width dark band whose .wrap insets content 80px at 1440 and 24px at 390. Detector misreads the kit's spacing."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T01:37:16.785Z",
+        "reason": "Claude measured: .ly-live::before computes animation-name none on this page; the kit's layout.css stops the pulse for site-kind other, which this page declares."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T01:37:16.797Z",
+        "reason": "Claude measured: the only radial gradient is .panel::before inside the nav menu card, fully covered by the bride-window photo (194x166, object-fit cover, painted above it); the page ground is light, not dark."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "assets/effects/gallery.html"
+        ],
+        "createdAt": "2026-12-15T01:37:16.809Z",
+        "reason": "Kit demo file from taste-skill (assets/ must not be edited); the page does not load it and does not use Geist."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "assets/starter.html"
+        ],
+        "createdAt": "2026-12-15T01:40:36.601Z",
+        "reason": "Claude: kit starter template from taste-skill (assets/ must not be edited); the site does not serve it, and index.html, built from it, has its own heading scale (measured at 850px wide: h1 54px, h2 38px, body 16px)."
+      }
+    ]
+  }
+}

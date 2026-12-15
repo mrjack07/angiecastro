@@ -1,0 +1,11 @@
+# Archivos de trabajo del diseño (no forman parte del sitio)
+.taste-skill/
+shots/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+
+# Configuración local de vista previa (rutas de esta máquina)
+.claude/
+
+# Sistema
+.DS_Store
