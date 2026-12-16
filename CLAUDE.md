@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A one-page static website for Angie Castro, a wedding photographer based in Querétaro. The page is in Spanish (`lang="es"`), and the user writes in Spanish. It has no build step, no package manager and no tests. The whole site is `index.html` plus `assets/` (a vendored design kit) and `photos/`.
+A one-page static website for Angie Castro, a wedding photographer based in Querétaro. The page is in Spanish (`lang="es"`), and the user writes in Spanish. It has no build step, no package manager and no tests. The whole site is `index.html` plus `assets/` (a vendored design kit), `brand/` (her logo) and `photos/`.
 
 It deploys through **GitHub Pages from `main` at the repo root**: https://mrjack07.github.io/angiecastro/. Every push to `main` republishes it, and the repo is public.
 
@@ -17,23 +17,30 @@ It deploys through **GitHub Pages from `main` at the repo root**: https://mrjack
 `assets/` is a copy of the **taste-skill 2.5.1** kit: `system.css`/`system.js` (tokens, grid, nav, forms), `motion/`, `layout/`, `moments/`, `ui/` and more. Treat it as vendored and never edit it; all site-specific styling goes in `index.html`. Folders with a leading `_` (demos, labs) and `starter.html` are kit samples the page doesn't use.
 
 How the page uses the kit:
-- `<html data-type="service" data-radius data-buttons="tonal" data-motion>` plus the `site-kind`/`page-type` metas drive kit behaviour. For example, `layout.css` stops the hero's status-dot pulse when `site-kind` is `other`.
-- The **first `<style>` in `<head>`** is the palette and font block (`--p-*` tokens, Source Serif 4 / Libre Franklin), with colours taken from Angie's own photos. The **second `<style>`** is all the page-specific CSS.
-- `system.js` loads `assets/moments/moments.js` because of `[data-moment]`. The page has two scroll moments: `word-highlight` in `#angie` and `photo-chapters` in `#boda` (a pinned, four-screen section). The hero enters on load through `data-enter`.
+- `<html data-type="service" data-radius="soft" data-buttons="solid" data-motion>` plus the `site-kind`/`page-type` metas drive kit behaviour. For example, `layout.css` stops the hero's status-dot pulse when `site-kind` is `other`.
+- The **first `<style>` in `<head>`** is the palette and font block, as `start.mjs brand` printed it (Fraunces / Figtree). Its colours come from her logo: bone `#f5f1ee` ground, olive `#716f52` for the action, and ink and surface tones made from them. The **second `<style>`** is all the page-specific CSS.
+- **The look** follows the client's three references (sa-foto, rodo3, Rebekah Photography): a full-bleed photo hero (`hero--photo`, the words in a bone box), a centred nav, and the arc of her logo on one photograph each in `#angie`, `#preguntas` and `#consulta` (`.arch`).
+- `system.js` loads `assets/moments/moments.js` because of `[data-moment]`. The page has two moments: `picture-develops` on the arched portrait in `#angie`, and `pinned-chapters` in `#boda` (a held, two-screen section: three steps beside one changing frame). The hero enters on load through `data-enter`.
 - Layout is the kit grid: `main > section.section > .wrap`, `.grid` with `span-N`/`start-N`. Section height is `--h` (screens on desktop) and `--hm` (screens on a phone); `g2`/`g2m` split a section into two screen-groups.
+- The page gives **weddings and Angie Castro Studio** (family, maternity, newborn, personal brand) equal weight: `#servicios` holds one tile for each, and `#studio` is the Studio's own section.
 - A comment at the top of `<body>` records the design choices the kit "dealt" (hero, nav, footer, palette, moments). Keep it in sync when they change.
+- **Logo files** (`brand/`): `logo-original.svg` and `logo-inverso.svg` are her own files, kept as given. `logo-horizontal.svg` (the nav) and `logo.svg` (vertical, the footer) were rebuilt from her geometry, with the frames' strokes set to `non-scaling-stroke` so they stay thin at any size. `favicon.svg` is the mark alone.
 
 ## Layout rules the page is held to
 
 These come from taste-skill's house rules and are checked by its scripts:
-- **Section height:** every section is exactly 1 or 2 screens at 1440×900 (`#boda` is 4). The hero fills the first screen alone.
+- **Section height:** every section is exactly 1 or 2 screens at 1440×900 (`#boda`, held by its moment, is 2). The hero fills the first screen alone.
 - **Smaller screens:** on tablet (640–1023) and phone, sections grow instead of overlapping.
 - **Content edges:** content sits on the `.wrap` lines, with equal left and right edges.
 - **Photos:** no captions under photos, and no invented facts (prices, testimonials, figures).
 
 The page CSS has width-specific rules that exist only to meet these constraints. Re-measure at several widths after any layout change:
-- **Short laptops** (`min-width:1280px and max-height:860px`): `#preguntas`, `#destinos` and `#consulta` grow past one screen.
-- **Tablet:** `#consulta` is 2 screens (form, then photo), and `#preguntas` is 1 screen with its photo flexing into the leftover space.
+- **1024 and up:** in `#angie` the portrait runs the screen's height and her quote sits at the column's foot. In `#preguntas` the head sits on its own row, the answers spread down the left column and the arched photograph fills the right one, both ending on the section's foot line. In `#boda` the held frame is as tall as the words beside it.
+- **`#boda` (pinned-chapters):** from 640 to 1279 the kit gives every section's `.wrap` `flex: 1 0 auto`, which would stretch the held grid over both screens so it never sticks; the page sets it back to `flex: 0 0 auto`. Under 1024 the moment rests: the page keeps the section at two whole screens, the steps stacked, each photograph taking its share of the space the words leave.
+- **Short laptops** (`min-width:1280px and max-height:860px`): `#angie`, `#preguntas`, `#destinos` and `#consulta` grow past one screen.
+- **Tablet and up (640+):** the two `#servicios` tiles share their rows (`subgrid`), so both photographs end on one line and fill the screen.
+- **Tablet:** the hero's photograph layer takes the height its words leave (never less than the kit's own), so the words end near the screen's foot. `#angie` and `#consulta` are 1 screen each, with the photo flexing into the leftover space. `#preguntas` is 1 screen too: its answers go two by two and the photograph (in a plain frame, since an arch needs a tall frame) takes the rest. In the footer her logo sits beside the two link columns, so the close and the links stay on one screen.
+- **Phone:** `#servicios`, `#angie`, `#studio`, `#boda`, `#preguntas`, `#consulta` and the footer are 2 screens; their photographs keep a least height, so on a short phone the section grows instead of spilling.
 - **Under 1023px:** the last tile of each `#bodas`/`#destinos` grid stretches to the screen's foot (`contain: size` stops the image from inflating the row).
 
 ## Photos
@@ -67,6 +74,6 @@ The impeccable design-hook detector's suppressions are committed in `.impeccable
 
 ## Stand-ins still waiting on the client
 
-- **Form:** it uses `mailto:hola@angiecastro.example` in place of a real address or form endpoint.
+- **WhatsApp number:** the `#consulta` form posts to `https://wa.me/520000000000`, a stand-in (an HTML comment marks it). A small script before `system.js` turns the fields into one `?text=` message once the kit's validation passes. Put Angie's real number there, and don't push to `main` until it's in.
 - **Domain:** there is none yet. The `<link rel="canonical">` is commented out and `og:image` is the relative `share.jpg`. When the domain arrives, make both absolute and add it under GitHub Pages → Custom domain.
 - **Content:** no portrait of Angie, no prices and no testimonials. Don't invent them.
