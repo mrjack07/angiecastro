@@ -65,15 +65,15 @@ node $S/scripts/gate.mjs --start index.html --kind service --category "Fotograf�
 node $S/scripts/gate.mjs index.html                                                                                              # finish: GATE: PASS
 ```
 
-`.taste-skill/` (gate state, reports, waivers) and `shots/` are gitignored. One gate waiver is expected:
-- **What:** `copy-fact` on `h1#hero-h`.
-- **Why:** its place pattern only recognises English prepositions, so it misses "en Querétaro".
-- **Fresh clone:** recreate it in `.taste-skill/waivers.json` as `[{"check","target","reason"}]`.
+`.taste-skill/` (gate state, reports, waivers) and `shots/` are gitignored. Two waivers are expected:
+- **`copy-fact` on `h1#hero-h`:** its place pattern only recognises English prepositions, so it misses "en Querétaro".
+- **`forms` on `#consulta form`** (full consistency run only; `--quick` and the gate skip it): when the checker serves the page, it looks for any form action's path as a local file, so the external `wa.me` link always reads as missing. `form-send` passes.
+- **Fresh clone:** recreate them in `.taste-skill/waivers.json` as `[{"check","target","reason"}]`.
 
 The impeccable design-hook detector's suppressions are committed in `.impeccable/config.json`, each with the measured evidence.
 
-## Stand-ins still waiting on the client
+## Still waiting on the client
 
-- **WhatsApp number:** the `#consulta` form posts to `https://wa.me/520000000000`, a stand-in (an HTML comment marks it). A small script before `system.js` turns the fields into one `?text=` message once the kit's validation passes. Put Angie's real number there, and don't push to `main` until it's in.
+- **WhatsApp number:** the `#consulta` form posts to `https://wa.me/524421066223`, Angie's number (52 for Mexico, then her 10 digits), given in December 2026 and possibly not her final one. It lives only in the form's `action`, and an HTML comment marks it. A small script before `system.js` turns the fields into one `?text=` message once the kit's validation passes. If she gives another number, change it there.
 - **Domain:** there is none yet. The `<link rel="canonical">` is commented out and `og:image` is the relative `share.jpg`. When the domain arrives, make both absolute and add it under GitHub Pages → Custom domain.
 - **Content:** no portrait of Angie, no prices and no testimonials. Don't invent them.

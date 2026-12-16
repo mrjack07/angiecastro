@@ -26,7 +26,7 @@ Wedding photography in an editorial, magazine-like style, in colour and in black
 ## Operating Context
 
 - People find her through Instagram (@angiecastrophotographer for weddings, @angiecastrostudio for the Studio) and Behance (angiecastrofotografa). Her full galleries live on Behance, and the site links each wedding to its gallery there.
-- Enquiries go to **WhatsApp** (confirmed). Her number has not been supplied yet. The enquiry form already opens WhatsApp (`wa.me`) with the message written from its fields, but on a stand-in number, `520000000000`, until hers arrives.
+- Enquiries go to **WhatsApp** (confirmed). The enquiry form opens WhatsApp (`wa.me`) on her number, 442 106 6223, with the message written from its fields. The number was supplied in December 2026 and may not be her final one.
 - The site is a static page on GitHub Pages (https://mrjack07.github.io/angiecastro/). It has no custom domain yet.
 
 ## Capabilities and Constraints
@@ -36,7 +36,7 @@ Wedding photography in an editorial, magazine-like style, in colour and in black
 - The current primary action reads "Consultar tu fecha".
 - The Studio has equal weight on the page: `#servicios` opens on two equal tiles (weddings, Studio), `#studio` is its own section with photographs from the Oli newborn session, and the form and the FAQ cover both lines.
 - **Undecided:**
-  - the WhatsApp number;
+  - whether 442 106 6223 stays her WhatsApp number;
   - the domain;
   - whether prices or packages are shown at all.
 
@@ -62,7 +62,6 @@ All photographs are from her Behance projects:
 - prices or packages;
 - counts (weddings, years, clients);
 - awards or press;
-- her WhatsApp number;
 - a domain.
 
 ## Product Principles
