@@ -9,8 +9,8 @@
         "files": [
           "index.html"
         ],
-        "createdAt": "2026-12-15T01:37:16.770Z",
-        "reason": "Claude measured in the rendered page: each #servicios .rows li has 16px padding-bottom (17px from text to its divider) and 16px above the next name; #destinos is a full-width dark band whose .wrap insets content 80px at 1440 and 24px at 390. Detector misreads the kit's spacing."
+        "createdAt": "2026-12-17T22:53:44.000Z",
+        "reason": "Claude measured in the rendered page (December 2026 design): the flagged sections are #angie and #studio, full-bleed bands on the surface ground (#e7e4da); their .wrap insets every child 80px from the band's edges at 1440 (the photograph frames sit on those lines) and 24px at 390, the kit grid's lines. The detector reads the band, not its .wrap."
       },
       {
         "rule": "pulsing-dot",
@@ -18,8 +18,8 @@
         "files": [
           "index.html"
         ],
-        "createdAt": "2026-12-15T01:37:16.785Z",
-        "reason": "Claude measured: .ly-live::before computes animation-name none on this page; the kit's layout.css stops the pulse for site-kind other, which this page declares."
+        "createdAt": "2026-12-17T22:53:44.000Z",
+        "reason": "Claude measured: the page has no .ly-live element; the rule comes from the kit's assets/layout/layout.css, which index.html loads and must not edit, and layout.css stops that pulse for site-kind other, which this page declares."
       },
       {
         "rule": "radial-halo",
@@ -27,8 +27,8 @@
         "files": [
           "index.html"
         ],
-        "createdAt": "2026-12-15T01:37:16.797Z",
-        "reason": "Claude measured: the only radial gradient is .panel::before inside the nav menu card, fully covered by the bride-window photo (194x166, object-fit cover, painted above it); the page ground is light, not dark."
+        "createdAt": "2026-12-17T22:53:44.000Z",
+        "reason": "Claude measured (December 2026): the only radial gradient on the page is the kit's .panel::before inside the Bodas menu card (298x166 at 1440), under the bride-window photograph that fills the panel (object-fit cover); the page ground is light bone (#f5f1ee), not dark."
       },
       {
         "rule": "overused-font",
