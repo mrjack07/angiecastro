@@ -501,6 +501,25 @@
   });
 </script>
 <script type="module" src="assets/system.js"></script>
+<script type="module">
+  /* after system.js (modules run in order), two fixes to its phone menu without editing the kit: the button that
+     opens the Bodas links gets a Spanish name (the kit writes "Show Bodas links"), and while the menu is open the
+     page behind it (main, the footer, the action bar) is inert, so Tab stays inside the menu */
+  const nav = document.querySelector('header.nav');
+  nav?.querySelectorAll('.nav__item').forEach(item => {
+    const btn = item.querySelector('.nav__expand'), label = item.querySelector('.nav__link')?.textContent.trim();
+    if (btn && label) btn.setAttribute('aria-label', `Ver enlaces de ${label}`);
+  });
+  let wasOpen = false;
+  if (nav) new MutationObserver(() => {
+    const open = nav.classList.contains('is-open');
+    if (open === wasOpen) return;
+    wasOpen = open;
+    document.querySelectorAll('body > main, body > footer').forEach(el => { el.inert = open; });
+    const bar = document.querySelector('body > nav.actionbar');
+    if (bar) bar.inert = open || bar.dataset.bar === 'hidden';
+  }).observe(nav, { attributes: true, attributeFilter: ['class'] });
+</script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 </body>
