@@ -53,8 +53,12 @@ The page CSS has width-specific rules that exist only to meet these constraints.
 
 All photos are Angie's own, from her Behance (`data-source="client"`):
 - **Originals:** `photos/hd/*.webp`, 1400px wide.
-- **Responsive copies:** `photos/hd/s/NAME-{480,800,960,1100,1200,1400}.jpg`, not every width for every photo. They were made with macOS `sips` (`sips -s format jpeg -s formatOptions 60 --resampleWidth 1100 in.webp --out out.jpg`) because the machine has no cwebp, ImageMagick or ffmpeg.
+- **Responsive copies:** `photos/hd/s/NAME-{480,640,800,960,1100,1200,1300,1400}.jpg`, not every width for every photo. They were made with macOS `sips` (`sips -s format jpeg -s formatOptions 60 --resampleWidth 1100 in.webp --out out.jpg`) because the machine has no cwebp, ImageMagick or ffmpeg.
 - **`srcset`/`sizes`:** every `<img>` lists them, tuned so object-fit crops aren't upscaled on a phone and images aren't oversized at 1440. Below-the-fold images use `loading="lazy"`. After adding or re-cropping a photo, update its `srcset`/`sizes` and re-run the perf and consistency checks.
+- **Weight:** the kit's `system.js` turns every `loading="lazy"` image eager once the page has loaded (so no frame is ever empty), so a visit downloads every photo: about 3,070 KiB on a phone (DPR 3) and 3,840 KiB on a laptop (DPR 2), measured December 2026. So each `srcset` should offer the lightest file that fills its box:
+  - Some originals are far heavier than their copies. `bride-choker.webp` is 777 KB, so its largest choice is `s/bride-choker-1300.jpg` (439 KB); at quality 50 the film grain smooths away.
+  - `bride-window` (the Bodas menu card) is hidden below 1024, so its `sizes` gives 150px there.
+  - The `#destinos` tiles `details-heel` and `squad-hat` stand two by two on a phone (`calc(50vw - 36px)`).
 - **Unused files:** `photos/*.jpg` are the Behance covers and the page doesn't reference them.
 
 ## Checks (taste-skill scripts)
