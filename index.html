@@ -492,7 +492,7 @@
           <div><dt>Fotografía</dt><dd>A color y en blanco y negro</dd></div>
           <div><dt>Galerías</dt><dd>Completas en su Behance</dd></div>
         </dl>
-        <a class="link" href="https://www.behance.net/angiecastrofotografa">Ver su trabajo en Behance</a>
+        <a class="link" href="https://www.behance.net/angiecastrofotografa">Ver su Behance</a>
       </div>
       <figure class="portrait span-6 start-7"><img src="photos/hd/s/bride-choker-1300.jpg" srcset="photos/hd/s/bride-choker-480.jpg 480w, photos/hd/s/bride-choker-800.jpg 800w, photos/hd/s/bride-choker-960.jpg 960w, photos/hd/s/bride-choker-1200.jpg 1200w, photos/hd/s/bride-choker-1300.jpg 1300w" sizes="(max-width: 639px) 170vw, (max-width: 1023px) 100vw, 640px" alt="Una novia de perfil con un listón negro en el cuello y anémonas blancas en las manos" loading="lazy" width="1400" height="2100" style="--pos: 50% 30%" data-source="client" data-subject="retrato de novia"></figure>
     </div>
@@ -706,7 +706,8 @@
     const ui = show.querySelector('.show__ui'), count = ui.querySelector('.count'), btnPlay = ui.querySelector('[data-show-play]');
     const pick = el => ({ src: el.getAttribute('src'), srcset: el.getAttribute('srcset'), alt: el.getAttribute('alt'), style: el.getAttribute('style') || '' });
     const slides = [pick(img), ...(tpl ? [...tpl.content.querySelectorAll('img')].map(pick) : [])];
-    let i = 0, timer = 0, soon = 0, busy = false, playing = !reduce, drift = null, inView = true;
+    let i = 0, timer = 0, soon = 0, busy = false, playing = !reduce, drift = null;
+    const inView = () => { const r = show.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
     const load = sl => {
       if (!sl.ready) { const p = new Image(); p.sizes = img.sizes; p.srcset = sl.srcset; p.src = sl.src; sl.ready = (p.decode ? p.decode() : Promise.resolve()).catch(() => {}); }
       return sl.ready;
@@ -719,10 +720,10 @@
     const schedule = () => {
       clearTimeout(timer); clearTimeout(soon);
       if (!(playing && !document.hidden)) { ui.classList.remove('is-playing'); return; }
-      /* off screen the slideshow keeps its time but skips the change (and its download); coming back on
-         screen starts nothing, the next change just comes at its time */
-      timer = later(() => (inView ? go(i + 1) : schedule()), 6000);
-      soon = later(() => { if (inView) load(slides[(i + 1) % slides.length]); }, 2500); bar();
+      /* off screen (read at each change, with no observer) the slideshow keeps its time but skips the change
+         and its download; coming back on screen starts nothing, the next change just comes at its time */
+      timer = later(() => (inView() ? go(i + 1) : schedule()), 6000);
+      soon = later(() => { if (inView()) load(slides[(i + 1) % slides.length]); }, 2500); bar();
     };
     async function go(n) {
       if (busy) return;
@@ -753,7 +754,6 @@
       ui.querySelector('[data-show-next]').addEventListener('click', () => go(i + 1));
       btnPlay.addEventListener('click', () => setPlay(!playing));
       document.addEventListener('visibilitychange', schedule);
-      new IntersectionObserver(([e]) => { inView = e.isIntersecting; }).observe(show);
       later(() => { startDrift(); setPlay(playing); }, 900);
     };
     document.readyState === 'complete' ? begin() : addEventListener('load', begin, { once: true });
