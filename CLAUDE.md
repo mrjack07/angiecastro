@@ -17,38 +17,44 @@ It deploys through **GitHub Pages from `main` at the repo root**: https://mrjack
 `assets/` is a copy of the **taste-skill 2.5.1** kit: `system.css`/`system.js` (tokens, grid, nav, forms), `motion/`, `layout/`, `moments/`, `ui/` and more. Treat it as vendored and never edit it; all site-specific styling goes in `index.html`. Folders with a leading `_` (demos, labs) and `starter.html` are kit samples the page doesn't use. The page links only the kit files it uses. `backgrounds/backgrounds.css`, `backgrounds/backgrounds.js` and `icons/icon.css` stay in `assets/` but are not linked: a computed-style comparison at 1440, 820 and 390 (December 2026) found no change without them. Link them again only if the page takes a CSS ground (`.bg-*`) or a kit icon (`.ic`).
 
 How the page uses the kit:
-- `<html data-type="service" data-radius="soft" data-buttons="solid" data-motion>` plus the `site-kind`/`page-type` metas drive kit behaviour. For example, `layout.css` stops the hero's status-dot pulse when `site-kind` is `other`.
-- The **first `<style>` in `<head>`** is the palette and font block, as `start.mjs brand` printed it (Fraunces / Figtree). Its colours come from her logo: bone `#f5f1ee` ground, olive `#716f52` for the action, and ink and surface tones made from them. The **second `<style>`** is all the page-specific CSS.
-- **Fraunces weight:** Google serves the same 117 KB file whatever range the link asks for `WONK`. Only dropping the `SOFT` axis shrinks it (to 65 KB), and that would change the headings' letterforms, which the font block sets to `'SOFT' 30`.
-- **The look** follows the client's three references (sa-foto, rodo3, Rebekah Photography): a full-bleed photo hero (`hero--photo`, the words in a bone box), a centred nav, and the arc of her logo on one photograph each in `#angie`, `#preguntas` and `#consulta` (`.arch`).
-- `system.js` loads `assets/moments/moments.js` because of `[data-moment]`. The page has two moments: `picture-develops` on the arched portrait in `#angie`, and `pinned-chapters` in `#boda` (a held, two-screen section: three steps beside one changing frame). The hero enters on load through `data-enter`.
+- `<html data-type="service" data-radius="sharp" data-buttons="block" data-motion>` plus the `site-kind`/`page-type` metas drive kit behaviour. For example, `layout.css` stops the hero's status-dot pulse when `site-kind` is `other`.
+- The **first `<style>` in `<head>`** is the palette and font block, as `start.mjs brand` printed it (Hanken Grotesk for both display and text). Its colours come from her logo: bone `#f5f1ee` ground, olive `#716f52` for the action, a near-black ink `#1f1e18` and a stone surface `#ebe7e0`. The **second `<style>`** is all the page-specific CSS.
+- **The look** (redesign, December 2026, on the `worktree-rediseno-galeria` branch) follows the client's references: the Varelle Framer template and the Canva template "Wedding Photography Website in White Sleek and Simple Style" for the style, and the Cinemaflow Webflow template for the animations. Her photographs lead every section:
+  - **Hero:** `hero--photo` with `data-box="none" data-tone="dark"`: the words on the photograph's foot over a dark gradient (`.hero--show::after`, 1024 and up). Four photographs take turns every 6 s. The first is the kit's one `img.hero__bg` layer. The other three wait in `<template data-slides>` inside `.hero-text`, and the script swaps the layer's `src`, `srcset`, `alt` and `--ly-pos` vars with a dip to black. A slow zoom animates `object-view-box`, never `transform`, so the layer never grows past the hero (the checker fails a hero layer that leaves its box). There is a pause button: its label is Spanish ("Pausar las fotos"), so it carries `aria-pressed` and the class `show__pause`, which is how the checker's `loop-pause` recognises a pause control. Off screen the slideshow keeps its time but skips the change and its download; the `IntersectionObserver` only records visibility and starts nothing, since the checker fails an animation that starts when scrolled into view. The controls (`.show__ui`) sit on the buttons' line at 1024 and up (cols 10–12 of a 12-col grid on `.hero-text`), and on the photograph's foot below 1024.
+  - **Index lines:** `[data-idx]` on a section's `.wrap` draws "01 / Servicios" on a hairline above its h2 (Varelle's numbered labels). They are static: the checker fails anything that reveals on scroll, so Cinemaflow's scroll reveals were left out.
+  - `#servicios`: two rows (weddings, Studio) on the left. Hovering or focusing a row uncovers its photograph in the frame on the right (`.peek`). Below 1024 both photographs show.
+  - `#bodas`: the reel, a carousel of six recent weddings and sessions. Names on the left; the frame on the right wipes in each photograph from the side it comes from and links to that gallery on Behance. Arrows, the names and a swipe drive it. On a phone the names rest under script, and the controls show the current name.
+  - `#angie`: facts and her Behance link beside a portrait. `#frase` is a statement: her own words from Behance.
+  - `#boda`: photo-chapters on the dark band (three photographs the width of the page).
+  - `#studio`: two frames of the Oli session.
+  - `#destinos`: a 3×2 gallery (2 columns on a tablet, 1 on a phone). Each photograph opens the full-screen view: a `<dialog class="lb">` built on first use, with arrows, keys, swipe, a counter and "Ver la galería en Behance". The tiles have no background, so the checker doesn't read them as copies of one card.
+  - `#preguntas`: the four answers beside a photograph. `#consulta`: the WhatsApp form.
+  - Footer: `footer--dark` with `close--type` and `brand/logo-claro.svg` (her vertical logo in bone). On a phone the logo, Sitio and Redes sit in one row (3, 4 and 5 of the twelve columns), so the footer stays one screen. Two side-by-side columns alone would fail one checker or the other: `check.mjs` places columns with the phone grid's 12px gutter, while `consistency.mjs` `split-pair` measures splits with 24px.
+  - The primary button's darker fill sweeps in from the left on hover (Cinemaflow).
+- `system.js` loads `assets/moments/moments.js` because of `[data-moment]`. The page has two moments: `word-highlight` in `#frase` and `photo-chapters` in `#boda` (three screens at 1440, held by the moment). The hero enters on load through `data-enter`.
+- **Kit quirk on the photo hero below 1024:** the kit's `[data-box="none"][data-tone="dark"]` rule outweighs its own tablet/phone colours, so the h1, lead and secondary button would stay white on the bone ground. The page sets them back to the ink at that width.
 - A small module right after `system.js` fixes two things in the kit's phone menu without editing the kit. It names the Bodas sub-menu button in Spanish ("Ver enlaces de Bodas"; the kit writes "Show Bodas links"). While the menu is open it makes `main`, the footer and the action bar `inert`, so Tab stays inside the menu.
 - Layout is the kit grid: `main > section.section > .wrap`, `.grid` with `span-N`/`start-N`. Section height is `--h` (screens on desktop) and `--hm` (screens on a phone); `g2`/`g2m` split a section into two screen-groups.
-- The page gives **weddings and Angie Castro Studio** (family, maternity, newborn, personal brand) equal weight: `#servicios` holds one tile for each, and `#studio` is the Studio's own section.
+- The page gives **weddings and Angie Castro Studio** (family, maternity, newborn, personal brand) equal weight: `#servicios` holds one row for each, and `#studio` is the Studio's own section.
 - A comment at the top of `<body>` records the design choices the kit "dealt" (hero, nav, footer, palette, moments). Keep it in sync when they change.
-- **Logo files** (`brand/`): `logo-original.svg` and `logo-inverso.svg` are her own files, kept as given. `logo-horizontal.svg` (the nav) and `logo.svg` (vertical, the footer) were rebuilt from her geometry, with the frames' strokes set to `non-scaling-stroke` so they stay thin at any size. `favicon.svg` is the mark alone.
+- **Logo files** (`brand/`): `logo-original.svg` and `logo-inverso.svg` are her own files, kept as given. `logo-horizontal.svg` (the nav) and `logo.svg` (vertical) were rebuilt from her geometry, with the frames' strokes set to `non-scaling-stroke` so they stay thin at any size. `logo-claro.svg` is `logo.svg` with the olive swapped for bone, for the dark footer. `favicon.svg` is the mark alone.
+- **What the checker forbids, and so the page avoids** (even where a reference does it): scroll reveals, sideways scrollers or strips, `scroll-snap`, a hero with more than one background layer or controls beside its `.wrap`, and splits whose columns are off the page's one split line (`span-6`/`start-7`), or that don't start with text on the left.
 
 ## Layout rules the page is held to
 
 These come from taste-skill's house rules and are checked by its scripts:
-- **Section height:** every section is exactly 1 or 2 screens at 1440×900 (`#boda`, held by its moment, is 2). The hero fills the first screen alone.
+- **Section height:** every section is exactly 1 or 2 screens at 1440×900 (`#boda`, held by its photo-chapters moment, is 3). The hero fills the first screen alone.
 - **Smaller screens:** on tablet (640–1023) and phone, sections grow instead of overlapping.
 - **Content edges:** content sits on the `.wrap` lines, with equal left and right edges.
 - **Photos:** no captions under photos, and no invented facts (prices, testimonials, figures).
 
 The page CSS has width-specific rules that exist only to meet these constraints. Re-measure at several widths after any layout change:
-- **1024 and up:** in `#angie` the portrait runs the screen's height and her quote sits at the column's foot. In `#preguntas` the head sits on its own row, the answers spread down the left column and the arched photograph fills the right one, both ending on the section's foot line. In `#boda` the held frame is as tall as the words beside it.
-- **`#boda` (pinned-chapters):** from 640 to 1279 the kit gives every section's `.wrap` `flex: 1 0 auto`, which would stretch the held grid over both screens so it never sticks; the page sets it back to `flex: 0 0 auto`. Under 1024 the moment rests: the page keeps the section at two whole screens, the steps stacked, each photograph taking its share of the space the words leave.
-- **Short laptops** (`min-width:1280px and max-height:860px`): `#angie`, `#preguntas`, `#destinos` and `#consulta` grow past one screen.
-- **Short screens** (found by the impeccable audit, December 2026): a phone held sideways (844×390, 667×375) or a laptop zoomed to 200% (640×400) used to lay the hero's buttons over `#servicios` and the Studio photographs over `#boda`.
-  - **640 to 1023:** the hero keeps its screen and grows past it. The `.fill` of `#servicios` and `#studio` counts in its section's height, and the `#servicios` photographs never drop under 200px.
-  - **640 to 1023, at most 600px tall:** `#angie` and `#consulta` set their photograph beside the words, the two Studio photographs stand side by side, and `#boda`'s resting photographs keep 220px. These rules sit last in the page CSS so they win over the tablet rules.
-  - **1024 and up, too short for the hero's box** (`max-height` 640px up to 1279, 590px from 1280): the hero grows, its box just under the header.
-  - **None of these change** the five checked sizes (1440×900, 1024×768, 820×1180, 768×1024, 390×844).
-- **Tablet and up (640+):** the two `#servicios` tiles share their rows (`subgrid`), so both photographs end on one line and fill the screen.
-- **Tablet:** the hero's photograph layer takes the height its words leave (never less than the kit's own), so the words end near the screen's foot. `#angie` and `#consulta` are 1 screen each, with the photo flexing into the leftover space. `#preguntas` is 1 screen too: its answers go two by two and the photograph (in a plain frame, since an arch needs a tall frame) takes the rest. In the footer her logo sits beside the two link columns, so the close and the links stay on one screen.
-- **Phone:** `#servicios`, `#angie`, `#studio`, `#boda`, `#preguntas`, `#consulta` and the footer are 2 screens; their photographs keep a least height, so on a short phone the section grows instead of spilling.
-- **Under 1023px:** the last tile of each `#bodas`/`#destinos` grid stretches to the screen's foot (`contain: size` stops the image from inflating the row).
+- **1024 and up:** `#servicios`, `#bodas` and `#angie` are text-left, photo-right splits on `span-6`/`start-7`. The words run down the left column to the section's foot, and the frame on the right fills the screen's height. In `#preguntas` the head sits on its own row, and the answers spread down the left column beside the photograph.
+- **1024 to 1279:** the reel's names and `#angie`'s facts sit closer. At 1024×768, `#angie` (782), `#preguntas` (1052) and `#consulta` (860) still grow past the screen; `check.mjs` reports no finding there.
+- **Short laptops** (`min-width:1280px and max-height:860px`): `#angie`, `#preguntas` and `#consulta` grow past one screen.
+- **Short screens:** from 640 to 1023 the hero keeps its screen and grows past it. From 1024, a hero too short for its words grows. From 640 to 1023 and at most 600px tall, `#angie` and `#consulta` set their photograph beside the words. These rules sit last in the page CSS. The new design has not been measured at 844×390, 667×375 or 640×400 yet.
+- **Below 1024:** the photo hero's photograph is a layer under the header, and the words sit below it on the bone ground. `#servicios` shows both photographs, positioned absolutely (side by side on a tablet, stacked on a phone), so their own heights never push the section. `#bodas` stacks head, frame, controls and names (`.reel__side` is `display: contents`).
+- **Phone:** the hero's photograph is 38svh, so both buttons end on the first screen. `#servicios`, `#angie`, `#studio`, `#destinos`, `#preguntas` and `#consulta` are 2 screens (`--hm: 2`); `#bodas` is 1.
 
 ## Photos
 
@@ -59,7 +65,9 @@ All photos are Angie's own, from her Behance (`data-source="client"`):
 - **Weight:** the kit's `system.js` turns every `loading="lazy"` image eager once the page has loaded (so no frame is ever empty), so a visit downloads every photo: about 3,070 KiB on a phone (DPR 3) and 3,840 KiB on a laptop (DPR 2), measured December 2026. So each `srcset` should offer the lightest file that fills its box:
   - Some originals are far heavier than their copies. `bride-choker.webp` is 777 KB, so its largest choice is `s/bride-choker-1300.jpg` (439 KB); at quality 50 the film grain smooths away.
   - `bride-window` (the Bodas menu card) is hidden below 1024, so its `sizes` gives 150px there.
-  - The `#destinos` tiles `details-heel` and `squad-hat` stand two by two on a phone (`calc(50vw - 36px)`).
+  - The redesign added copies sized to the checks: `bride-chair-800` and `bride-choker-800` (quality 45 and 50), `oli-face-800`, `kp-confetti-1300` (quality 50; the 1400 is 373 KB), `lm-groom-750`, `kp-veil-780`, `kp-confetti-780` (the photo-chapters frames on a phone), `lm-dance-1100`, `ma-kiss-800` and `ma-kiss-1100`.
+  - Measured by `perf.mjs` (DPR 1), December 2026: images 2,231 KiB at 1440 and 1,375 KiB at 390. The hero's three waiting photographs load only when the slideshow reaches them.
+  - `perf.mjs` fails an image over 2.2× its shown width, while the consistency check fails one that a crop blows up. On a phone the photo-chapters frames (342×496) need about 744px, so their `sizes` is `190vw` there (and `185vw` on a tablet, where the frames stand taller than wide). The `#preguntas` and `#consulta` photographs are `190vw` on a phone, and `#preguntas` asks for 1100px from 1024 to 1279.
 - **Unused files:** `photos/*.jpg` are the Behance covers and the page doesn't reference them.
 
 ## Checks (taste-skill scripts)
@@ -76,8 +84,8 @@ node $S/scripts/gate.mjs --start index.html --kind service --category "Fotograf�
 node $S/scripts/gate.mjs index.html                                                                                              # finish: GATE: PASS
 ```
 
-`.taste-skill/` (gate state, reports, waivers) and `shots/` are gitignored. Two waivers are expected:
-- **`copy-fact` on `h1#hero-h`:** its place pattern only recognises English prepositions, so it misses "en Querétaro".
+`.taste-skill/` (gate state, reports, waivers) and `shots/` are gitignored. The redesign passed the gate (`GATE: PASS`, December 2026) with no waiver in use. Two waivers are kept:
+- **`copy-fact` on `h1#hero-h`:** its place pattern only recognises English prepositions, so it misses "en Querétaro". The redesign's first screen no longer trips it.
 - **`forms` on `#consulta form`** (full consistency run only; `--quick` and the gate skip it): when the checker serves the page, it looks for any form action's path as a local file, so the external `wa.me` link always reads as missing. `form-send` passes.
 - **Fresh clone:** recreate them in `.taste-skill/waivers.json` as `[{"check","target","reason"}]`.
 
