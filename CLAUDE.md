@@ -56,6 +56,14 @@ The page CSS has width-specific rules that exist only to meet these constraints.
 - **Below 1024:** the photo hero's photograph is a layer under the header, and the words sit below it on the bone ground. `#servicios` shows both photographs, positioned absolutely (side by side on a tablet, stacked on a phone), so their own heights never push the section. `#bodas` stacks head, frame, controls and names (`.reel__side` is `display: contents`).
 - **Phone:** the hero's photograph is 38svh, so both buttons end on the first screen. `#servicios`, `#angie`, `#studio`, `#destinos`, `#preguntas` and `#consulta` are 2 screens (`--hm: 2`); `#bodas` is 1.
 
+## The form (`#consulta`)
+
+The kit validates the fields; the page adds the rest, in the last block of its own CSS and the small script before `system.js`:
+- **Status line:** `data-fix` holds the "Datos por completar: {n}." text. The kit writes the count once, on send, so the script keeps it in step with the fields. When WhatsApp opens, the script writes the success text there.
+- **Photograph:** from 1024 it runs to the section's foot, so at 1440×900 the errors under the fields don't resize it. On a shorter screen the section grows with them.
+- **Phone:** the action bar hides while the form has focus, so it never covers a field or the send button.
+- **Select:** the arrow is drawn by the page (`.field:has(> select)::after`), because the browser's own sat against the edge.
+
 ## Photos
 
 All photos are Angie's own, from her Behance (`data-source="client"`):

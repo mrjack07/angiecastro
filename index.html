@@ -335,6 +335,18 @@
     #studio .frame--fill { min-height: 240px; }
     .gallery { grid-auto-rows: minmax(220px, 1fr); }
   }
+
+  /* ---------------------------------------------------------------- the form (#consulta) */
+  /* the kit draws no select arrow, and the browser's sits on the border; an empty status line takes no gap */
+  #consulta .field:has(> select)::after { content: ""; grid-area: 2 / 1; place-self: center end; width: 7px; height: 7px; margin: -4px var(--s-4) 0 0;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; pointer-events: none; }
+  #consulta .field > select { grid-area: 2 / 1; appearance: none; padding-right: var(--s-7); }
+  #consulta .form__status:empty { margin-top: calc(-1 * var(--s-4)); }
+  /* from 1024 the photograph runs to the section's foot, so on a screen tall enough for the form's errors (1440x900)
+     it keeps its size when they show */
+  @media (min-width: 1024px) { #consulta > .wrap { grid-template-rows: minmax(0, 1fr); } }
+  /* a phone: while a field of the form has the focus, the bar that leads to the form leaves the screen to it */
+  @media (max-width: 639px) { :root:has(#consulta form:focus-within) .actionbar { transform: translateY(100%); visibility: hidden; } }
 </style>
 </head>
 <body>
@@ -372,15 +384,15 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Bodas</p>
-              <a href="https://www.behance.net/gallery/226446553/Kaory-Pablo">Kaory + Pablo<span>Galería completa en Behance</span></a>
-              <a href="https://www.behance.net/gallery/223858115/Lau-Mau">Lau + Mau<span>Galería completa en Behance</span></a>
-              <a href="https://www.behance.net/gallery/239220247/J-P">J + P<span>Galería completa en Behance</span></a>
+              <a href="https://www.behance.net/gallery/226446553/Kaory-Pablo">Kaory y Pablo<span>Galería completa en Behance</span></a>
+              <a href="https://www.behance.net/gallery/223858115/Lau-Mau">Lau y Mau<span>Galería completa en Behance</span></a>
+              <a href="https://www.behance.net/gallery/239220247/J-P">J y P<span>Galería completa en Behance</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Parejas</p>
-              <a href="https://www.behance.net/gallery/231234309/Mike-Andrea">Mike + Andrea<span>Galería completa en Behance</span></a>
-              <a href="https://www.behance.net/gallery/231233745/Venetian-VJ-2025">V + J<span>The Venetian, Las Vegas</span></a>
-              <a href="https://www.behance.net/gallery/229834955/Jae-Marche-Las-Vegas-2025">Jae + Marche<span>Las Vegas, 2025</span></a>
+              <a href="https://www.behance.net/gallery/231234309/Mike-Andrea">Mike y Andrea<span>Galería completa en Behance</span></a>
+              <a href="https://www.behance.net/gallery/231233745/Venetian-VJ-2025">V y J<span>The Venetian, Las Vegas</span></a>
+              <a href="https://www.behance.net/gallery/229834955/Jae-Marche-Las-Vegas-2025">Jae y Marche<span>Las Vegas, 2025</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="https://www.behance.net/gallery/223856685/Bridal-Portraits">
               <div class="panel"><img class="frame__img" src="photos/hd/bride-window.webp" srcset="photos/hd/s/bride-window-480.jpg 480w, photos/hd/s/bride-window-640.jpg 640w, photos/hd/s/bride-window-960.jpg 960w, photos/hd/s/bride-window-1200.jpg 1200w" sizes="(max-width: 1023px) 150px, 300px" alt="Novia sentada en una silla de madera entre cortinas blancas" loading="lazy" width="1400" height="2100" style="object-position: 50% 35%" data-source="client" data-subject="retrato de novia"></div>
@@ -475,9 +487,9 @@
         </div>
       </div>
       <a class="reel__stage span-6 start-7" href="https://www.behance.net/gallery/226446553/Kaory-Pablo" aria-label="Galería de Kaory y Pablo en Behance">
-        <img class="reel__slide is-on" src="photos/hd/kp-embrace.webp" srcset="photos/hd/s/kp-embrace-480.jpg 480w, photos/hd/s/kp-embrace-800.jpg 800w, photos/hd/s/kp-embrace-960.jpg 960w, photos/hd/s/kp-embrace-1400.jpg 1400w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 860px" alt="Los novios abrazados frente a un muro de piedra" loading="lazy" width="1400" height="933" data-source="client" data-subject="boda">
+        <img class="reel__slide is-on" src="photos/hd/kp-embrace.webp" srcset="photos/hd/s/kp-embrace-480.jpg 480w, photos/hd/s/kp-embrace-800.jpg 800w, photos/hd/s/kp-embrace-960.jpg 960w, photos/hd/s/kp-embrace-1400.jpg 1400w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 860px" alt="La novia abraza a un hombre de traje gris frente a un muro de piedra" loading="lazy" width="1400" height="933" data-source="client" data-subject="boda">
         <img class="reel__slide" src="photos/hd/lm-dance.webp" srcset="photos/hd/s/lm-dance-480.jpg 480w, photos/hd/s/lm-dance-800.jpg 800w, photos/hd/s/lm-dance-960.jpg 960w, photos/hd/s/lm-dance-1100.jpg 1100w, photos/hd/lm-dance.webp 1400w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 860px" alt="La novia gira en la pista y su vestido se abre" loading="lazy" width="1400" height="933" data-source="client" data-subject="boda">
-        <img class="reel__slide" src="photos/hd/jp-couple.webp" srcset="photos/hd/s/jp-couple-480.jpg 480w, photos/hd/s/jp-couple-800.jpg 800w, photos/hd/s/jp-couple-960.jpg 960w, photos/hd/jp-couple.webp 1400w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 860px" alt="La novia del brazo de su papá, sonriendo, en una casa con jardín" loading="lazy" width="1400" height="933" data-source="client" data-subject="boda">
+        <img class="reel__slide" src="photos/hd/jp-couple.webp" srcset="photos/hd/s/jp-couple-480.jpg 480w, photos/hd/s/jp-couple-800.jpg 800w, photos/hd/s/jp-couple-960.jpg 960w, photos/hd/jp-couple.webp 1400w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 860px" alt="La novia sonríe del brazo de un hombre de traje, con una mujer de negro a su lado" loading="lazy" width="1400" height="933" data-source="client" data-subject="boda">
         <img class="reel__slide" src="photos/hd/ma-hat.webp" srcset="photos/hd/s/ma-hat-480.jpg 480w, photos/hd/s/ma-hat-800.jpg 800w, photos/hd/s/ma-hat-960.jpg 960w, photos/hd/ma-hat.webp 1400w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 860px" alt="Pareja con sombreros vaqueros, ella con vestido blanco" loading="lazy" width="1400" height="933" data-source="client" data-subject="sesión de pareja">
         <img class="reel__slide" src="photos/hd/ve-fountain.webp" srcset="photos/hd/s/ve-fountain-480.jpg 480w, photos/hd/s/ve-fountain-800.jpg 800w, photos/hd/s/ve-fountain-960.jpg 960w, photos/hd/ve-fountain.webp 1400w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 860px" alt="Pareja frente a una fuente blanca en The Venetian de Las Vegas" loading="lazy" width="1400" height="933" data-source="client" data-subject="sesión de pareja">
         <img class="reel__slide" src="photos/hd/jm-smile.webp" srcset="photos/hd/s/jm-smile-480.jpg 480w, photos/hd/s/jm-smile-800.jpg 800w, photos/hd/s/jm-smile-960.jpg 960w, photos/hd/jm-smile.webp 1400w" sizes="(max-width: 639px) 140vw, (max-width: 1023px) 100vw, 860px" alt="Jae y Marche muy cerca, ella sonríe y él la besa en la mejilla" loading="lazy" width="1400" height="933" data-source="client" data-subject="sesión de pareja">
@@ -521,7 +533,7 @@
       <div class="mo-ph__head"><h2 id="boda-h">Un día de boda, de la mañana a la fiesta</h2><p>Así cubre Angie una boda completa, con fotos de las bodas de Lau y Mau y de Kaory y Pablo.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="photos/hd/lm-groom.webp" srcset="photos/hd/s/lm-groom-480.jpg 480w, photos/hd/s/lm-groom-750.jpg 750w, photos/hd/s/lm-groom-960.jpg 960w, photos/hd/s/lm-groom-1100.jpg 1100w, photos/hd/lm-groom.webp 1400w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 185vw, 1280px" alt="El novio se abrocha los gemelos junto a la ventana antes de la ceremonia" loading="lazy" width="1400" height="933" data-source="client" data-subject="preparativos de boda"></figure>
+          <figure class="mo-ph__pic"><img src="photos/hd/lm-groom.webp" srcset="photos/hd/s/lm-groom-480.jpg 480w, photos/hd/s/lm-groom-750.jpg 750w, photos/hd/s/lm-groom-960.jpg 960w, photos/hd/s/lm-groom-1100.jpg 1100w, photos/hd/lm-groom.webp 1400w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 185vw, 1280px" alt="Dos manos acomodan la corbata de un hombre de traje junto a una ventana" loading="lazy" width="1400" height="933" data-source="client" data-subject="preparativos de boda"></figure>
           <h3>Preparativos de la boda</h3>
           <p>El traje, el vestido, los detalles y los nervios de la mañana, antes de salir.</p>
         </li>
@@ -598,7 +610,7 @@
         <!-- WhatsApp: on send, the script at the foot of the page writes the fields into one message (?text=).
              The number is Angie's (52, Mexico, and her 10 digits: 442 106 6223), given in December 2026 and
              possibly not her final one; it lives only in this action. -->
-        <form class="form" action="https://wa.me/524421066223" method="get" target="_blank" rel="noopener" data-fix="Revisa {n} dato(s) marcado(s)." novalidate>
+        <form class="form" action="https://wa.me/524421066223" method="get" target="_blank" rel="noopener" data-fix="Datos por completar: {n}." novalidate>
           <div class="field"><label for="f-name">Tu nombre</label>
             <input id="f-name" name="nombre" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Escribe tu nombre.</p></div>
@@ -632,7 +644,7 @@
           <p class="t-small muted">Angie responde cada consulta por WhatsApp.</p>
         </form>
       </div>
-      <figure class="frame frame--photo span-6 start-7 split-pic"><img class="frame__img" src="photos/hd/ve-hands.webp" srcset="photos/hd/s/ve-hands-480.jpg 480w, photos/hd/s/ve-hands-960.jpg 960w, photos/hd/s/ve-hands-1100.jpg 1100w, photos/hd/ve-hands.webp 1400w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 165vw, 1020px" alt="Una pareja se toma de las manos bajo un círculo de luz" loading="lazy" width="1400" height="933" data-source="client" data-subject="detalle de boda"></figure>
+      <figure class="frame frame--photo span-6 start-7 split-pic"><img class="frame__img" src="photos/hd/ve-hands.webp" srcset="photos/hd/s/ve-hands-480.jpg 480w, photos/hd/s/ve-hands-960.jpg 960w, photos/hd/s/ve-hands-1100.jpg 1100w, photos/hd/ve-hands.webp 1400w" sizes="(max-width: 639px) 190vw, (max-width: 1023px) 165vw, 1020px" alt="Una pareja se toma de las manos frente a una mancha de luz en la pared" loading="lazy" width="1400" height="933" data-source="client" data-subject="detalle de boda"></figure>
     </div>
   </section>
 </main>
@@ -668,13 +680,22 @@
 
 <script>
   /* #consulta: once the kit's checks pass and the form sends, its fields become one WhatsApp message (wa.me ?text=) */
-  document.querySelector('#consulta form')?.addEventListener('formdata', e => {
+  const form = document.querySelector('#consulta form'), note = form?.querySelector('[data-form-status]');
+  form?.addEventListener('formdata', e => {
     const d = e.formData, v = k => String(d.get(k) || '').trim();
     const lines = [`Hola Angie, soy ${v('nombre')}. Quiero consultar una fecha.`, `Tipo de sesión: ${v('tipo')}`, `Fecha: ${v('fecha')}`, `Lugar: ${v('lugar')}`];
     if (v('mensaje')) lines.push('', v('mensaje'));
     [...new Set(d.keys())].forEach(k => d.delete(k));
     d.set('text', lines.join('\n'));
+    /* WhatsApp opens in another tab with the message written but not sent: the page says what is left to do */
+    note.textContent = 'Se abrió WhatsApp con tu mensaje. Envíalo ahí para que le llegue a Angie.';
   });
+  /* the line under the button keeps up with the fields: the kit writes the count on send and never again */
+  ['input', 'change'].forEach(type => form?.addEventListener(type, () => {
+    if (!note.textContent) return;
+    const left = form.querySelectorAll('[aria-invalid="true"]').length, text = left ? form.dataset.fix.replace('{n}', left) : '';
+    if (note.textContent !== text) note.textContent = text;
+  }));
 </script>
 <script type="module" src="assets/system.js"></script>
 <script type="module">
