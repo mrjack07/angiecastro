@@ -47,6 +47,24 @@
         ],
         "createdAt": "2026-12-15T01:40:36.601Z",
         "reason": "Claude: kit starter template from taste-skill (assets/ must not be edited); the site does not serve it, and index.html, built from it, has its own heading scale (measured at 850px wide: h1 54px, h2 38px, body 16px)."
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-19T22:40:29.535Z",
+        "reason": "Claude measured in the rendered page (December 2026 redesign): the flagged images are the five waiting slides of the #bodas reel (.reel__slide), at opacity 0 until their turn. Driven by the next arrow at 1440x900, each became .is-on at opacity 1 and fully uncovered (clip-path inset(0)) in about 0.9 s. The detector reads the resting state only."
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-19T22:40:29.549Z",
+        "reason": "Claude measured (December 2026 redesign): the flagged text is the #frase statement (.mo-wh__text), display type and not body text: 45.7px/51.2px in 6 lines at 1440 and 30px/33.6px in 8 lines at 390, with no ascender or descender touching. The page's body text checked in #boda runs at 1.55."
       }
     ]
   }
