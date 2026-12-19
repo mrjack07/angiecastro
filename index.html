@@ -258,6 +258,12 @@
   .gallery > a { position: relative; display: block; overflow: hidden; min-height: 0; border-radius: var(--r-md); }
   .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--pos, 50% 50%); }
   @media (max-width: 1023px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* the photographs fill their tiles and give them no height of their own, so on a short screen (a phone held
+     sideways) the rows keep a least height and the section grows, or the gallery would close up */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .gallery { grid-auto-rows: minmax(160px, 1fr); }
+    #destinos > .wrap > .fill { flex: 1 0 auto; }
+  }
   @media (max-width: 639px) { .gallery { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(160px, 1fr); } }
 
   /* ---------------------------------------------------------------- the full-screen view (built on first use) */
@@ -327,6 +333,7 @@
     :is(#angie, #consulta) > .wrap > * { flex: 1 1 0; min-width: 0; }
     :is(#angie, #consulta) :is(.split-pic, .portrait) { min-height: 280px; }
     #studio .frame--fill { min-height: 240px; }
+    .gallery { grid-auto-rows: minmax(220px, 1fr); }
   }
 </style>
 </head>
