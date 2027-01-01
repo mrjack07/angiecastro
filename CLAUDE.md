@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A one-page static website for Angie Castro, a wedding photographer based in Querétaro. The page is in Spanish (`lang="es"`), and the user writes in Spanish. It has no build step, no package manager and no tests. The whole site is `index.html` plus `assets/` (a vendored design kit), `brand/` (her logo) and `photos/`.
 
-The live site is **https://angiecastro.mx/**, on **Vercel** (project `angiecastro`, no build step, connected to GitHub): every push to `main` publishes it to production. The domain's DNS is managed outside Vercel. GitHub Pages also republishes each push at https://mrjack07.github.io/angiecastro/; its canonical points to the domain. The repo is public.
+The live site is **https://angiecastro.mx/**, on **Vercel** (project `angiecastro`, no build step, connected to GitHub): every push to `main` publishes it to production. The domain's DNS is managed outside Vercel. `www.angiecastro.mx` redirects to the bare domain (set on the Vercel project). `.vercelignore` keeps the working notes (`CLAUDE.md`, `PRODUCT.md`, `.impeccable/`) off the live site; add any new internal file there. GitHub Pages also republishes each push at https://mrjack07.github.io/angiecastro/; its canonical points to the domain. The repo is public.
 
 ## Running it locally
 
