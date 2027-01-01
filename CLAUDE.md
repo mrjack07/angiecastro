@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A one-page static website for Angie Castro, a wedding photographer based in Querétaro. The page is in Spanish (`lang="es"`), and the user writes in Spanish. It has no build step, no package manager and no tests. The whole site is `index.html` plus `assets/` (a vendored design kit), `brand/` (her logo) and `photos/`.
 
-It deploys through **GitHub Pages from `main` at the repo root**: https://mrjack07.github.io/angiecastro/. Every push to `main` republishes it, and the repo is public.
+The live site is **https://angiecastro.mx/**, on **Vercel** (project `angiecastro`, no build step, connected to GitHub): every push to `main` publishes it to production. The domain's DNS is managed outside Vercel. GitHub Pages also republishes each push at https://mrjack07.github.io/angiecastro/; its canonical points to the domain. The repo is public.
 
 ## Running it locally
 
@@ -109,5 +109,4 @@ The impeccable design-hook detector's suppressions are committed in `.impeccable
 ## Still waiting on the client
 
 - **WhatsApp number:** the `#consulta` form posts to `https://wa.me/524421066223`, Angie's number (52 for Mexico, then her 10 digits), given in December 2026 and possibly not her final one. It lives only in the form's `action`, and an HTML comment marks it. A small script before `system.js` turns the fields into one `?text=` message once the kit's validation passes. If she gives another number, change it there.
-- **Domain:** there is none yet. The `<link rel="canonical">` is commented out and `og:image` is the relative `share.jpg`. When the domain arrives, make both absolute and add it under GitHub Pages → Custom domain.
 - **Content:** no portrait of Angie, no prices and no testimonials. Don't invent them.

@@ -27,7 +27,7 @@ Wedding photography in an editorial, magazine-like style, in colour and in black
 
 - People find her through Instagram (@angiecastrophotographer for weddings, @angiecastrostudio for the Studio) and Behance (angiecastrofotografa). Her full galleries live on Behance, and the site links each wedding to its gallery there.
 - Enquiries go to **WhatsApp** (confirmed). The enquiry form opens WhatsApp (`wa.me`) on her number, 442 106 6223, with the message written from its fields. The number was supplied in December 2026 and may not be her final one.
-- The site is a static page on GitHub Pages (https://mrjack07.github.io/angiecastro/). It has no custom domain yet.
+- The site is a static page on Vercel, at https://angiecastro.mx/ (domain bought in December 2026).
 
 ## Capabilities and Constraints
 
@@ -37,7 +37,6 @@ Wedding photography in an editorial, magazine-like style, in colour and in black
 - The Studio has equal weight on the page: `#servicios` opens on two equal tiles (weddings, Studio), `#studio` is its own section with photographs from the Oli newborn session, and the form and the FAQ cover both lines.
 - **Undecided:**
   - whether 442 106 6223 stays her WhatsApp number;
-  - the domain;
   - whether prices or packages are shown at all.
 
 ## Brand Commitments
@@ -61,8 +60,7 @@ All photographs are from her Behance projects:
 - testimonials or reviews;
 - prices or packages;
 - counts (weddings, years, clients);
-- awards or press;
-- a domain.
+- awards or press.
 
 ## Product Principles
 
